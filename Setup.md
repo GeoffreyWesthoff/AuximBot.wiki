@@ -16,21 +16,18 @@
 It will look something like this. Remember the client id under personal script, and the secret. 
 ![It will look something like this](http://i.geoffreywesthoff.nl/QpEG3N.png)
 
-2. Type `nano bot.py` in your console. You should get a text editor.
+2. Open example.ini with nano. Type `nano example.ini` in your terminal.
 
-3. Fill in your info. User agent, is how you show Reddit what you are. You can use something like "sticky collection by /u/reddit. It is import to leave your reddit account in the User Agent. Also NEVER lie about your purpose. It will get you banned! Next up, the CLIENT ID you remembered earlier. Fill that in. Same goes for the secret. Now fill in your Reddit username and password. 
+3. Fill in an user agent. Just chance /u/username to your reddit username. Also place the client id and secret in the spaces, replacing the examples. Finally enter your username and password, and choose a subreddit to monitor. If you live in a different timezone, adjust the timedelta. This is in seconds. Compare the the console output to your local time to make changes. You can also edit "check_time" to adjust the frequency of polling Reddit. Finally you can choose your own string for the announcement text.
 
-4. Now you need to choose which subreddit you want to monitor. You can just fill in the name, so `askreddit` for /r/askreddit. Do this for every text called SUBREDDIT.
+4. Select an announcement channel. Enter development mode on Discord in Settings > Appearance, rightclick on the announcement channel and select Copy ID. Place it in the ini. Do the same for the moderation channel. 
 
-5. Now you need to choose in which channel you want your announcements. Enter Discord developer mode in Settings > Appearance. Now right click your announcement channel and copy it's ID into every 'ANNOUNCEMENT_CHANNEL' you see. You can also have an everyone mention if the sticky contains a certain keyword. Use the examples I provided to set this up. Make it `['']` to not have any keywords.
+5. Create an application on the Discord Developer site. You can do so here. https://discordapp.com/developers/applications/me
+Give your application a name and continue. You will need to create a bot user, do so. Click "Show Token" at the bot user and copy it into bot_id.
 
-6. You can set your now playing status by entering any text into 'MYGAME'
+6. Setup the mods of your server. You will need their full username and Discord tag. Follow the example.ini
 
-7. You can setup a restart command for moderators only. Enter the full Discord Name+Tag in `['MODS`]. For example ['You#0001','Friend#002']
-
-8. Fill in your moderator only channel under 'MOD_CHANNEL'. If you don't have one, use the general chat. Get the ID the same way you did for the announcement channel.
-
-9. Make a bot on Discord Developers. Get it's Bot Token when you create a new bot user, and paste it at client.run. This is always at the bottom on the page.
+7. Finally, you can choose which keywords trigger @everyone. Fill them in under everyonetexts. Want more? Use a comma.
 
 Your bot should now be setup for Reddit posts.
 
@@ -38,11 +35,13 @@ Your bot should now be setup for Reddit posts.
 
 You can ignore most of the Reddit parts for this.
 
-1. Fill in your moderator only channel under 'MOD_CHANNEL'. If you don't have one, use the general chat. Get the ID the same way you did for the announcement channel. I DO NOT RECOMMEND USING GENERAL FOR MODMAIL.
+1. Fill in your moderator only channel at mod_channel. Do the same for your report channel. You can copy a channel ID by enabling developer mode in Discord. (Settings > Appearance) and rightclicking the channel.
 
-2. Fill in the channel you want the bot's PM's to be seen. Get the ID the same way you get any other channel ID.
+2. **IF YOU HAVE DONE REDDIT PART 5, YOU CAN SKIP THIS** 
+Create an application on the Discord Developer site. You can do so here. https://discordapp.com/developers/applications/me
+Give your application a name and continue. You will need to create a bot user, do so. Click "Show Token" at the bot user and copy it into bot_id. 
 
-3. Fill in the Bot ID, by making a bot user in Discord Developers. Copy it's bot token to the BOT_ID. It should always be at the bottom of the page.
+3. If you want, you can setup personallised strings for your report messages and PM's. Use $r [REPLY] [ID] to respond with a PM. The user ID you need will be posted in the footnote of the PM the user sent.
 
 If this is done. Save nano and and exit. Run your bot with `python3 bot.py`. Don't forget to invite your bot. 
 
