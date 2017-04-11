@@ -44,6 +44,8 @@ You can ignore most of the Reddit parts for this.
 
 3. Fill in the Bot ID, by making a bot user in Discord Developers. Copy it's bot token to the BOT_ID. It should always be at the bottom of the page.
 
+If this is done. Save nano and and exit. Run your bot with `python3 bot.py`. Don't forget to invite your bot. 
+
 
 
 
